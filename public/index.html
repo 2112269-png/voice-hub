@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice & AI Conversational Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Ambient Glows -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div class="app-container">
+    
+    <!-- Top Header Navigation -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+        </div>
+        <h1>AI Voice Hub</h1>
+      </div>
+
+      <div class="header-actions">
+        <button id="clear-btn" class="clear-btn" type="button" title="Clear Chat History">Clear</button>
+        <div id="status-badge" class="badge idle">Idle</div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Hero Welcome Screen (Showcases capability before chat fills up) -->
+      <section id="hero-welcome" class="hero-welcome">
+        <div class="hero-badge">Next-Gen Conversational Engine</div>
+        <h2 class="hero-title">Speak naturally, <br/><span class="text-gradient">think together.</span></h2>
+        <p class="hero-subtitle">
+          Powered by Gemini AI and SQLite persistent memory. Start a hands-free voice dialogue or type a query below.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-card" onclick="quickPrompt('What can you help me with today?')">
+            <div class="card-icon">⚡</div>
+            <h3>Real-Time Voice</h3>
+            <p>Hands-free speech recognition with instant text-to-speech audio feedback.</p>
+          </div>
+          <div class="feature-card" onclick="quickPrompt('How does your context memory work?')">
+            <div class="card-icon">🧠</div>
+            <h3>Persistent Memory</h3>
+            <p>Multi-turn conversation history safely backed up in SQLite.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chat Stream Window -->
+      <div id="chat-window" class="chat-window hidden"></div>
+
+    </main>
+
+    <!-- Controls Footer -->
+    <footer class="controls">
+      <button id="mic-btn" class="mic-button" title="Toggle Voice Input">
+        <svg id="mic-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+          <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+        </svg>
+      </button>
+      
+      <form id="text-form" class="text-form">
+        <input 
+          type="text" 
+          id="text-input" 
+          placeholder="Ask anything or click the mic to speak..." 
+          autocomplete="off" 
+        />
+        <button type="submit">
+          <span>Send</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </form>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
